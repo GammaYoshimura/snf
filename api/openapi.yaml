@@ -106,6 +106,8 @@ paths:
                 $ref: '#/components/schemas/Error'
               example:
                 error: unauthorized
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
   /api/v1/upgrades:
     post:
       summary: Mejorar luz por un sello
@@ -138,6 +140,8 @@ paths:
                 $ref: '#/components/schemas/Error'
               example:
                 error: insufficient_seals
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
 components:
   securitySchemes:
     Session:
@@ -205,3 +209,14 @@ components:
       - reward
       - profile
       additionalProperties: false
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      description: Use la misma clave al reintentar una acción. El recibo pertenece
+        al perfil actual.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+      example: e0d474c3-a8a0-4772-a110-f6e519c4775a

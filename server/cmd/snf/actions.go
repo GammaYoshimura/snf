@@ -73,17 +73,42 @@ func (s *sessions) upgrade(w http.ResponseWriter, r *http.Request) {
 func (s *sessions) apply(w http.ResponseWriter, r *http.Request, p *player, action string, calculate func(profile) (gameChange, bool)) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	change, accepted := calculate(p.profile)
-	if !accepted {
-		writeError(w, http.StatusConflict, "insufficient_seals")
+	key, valid := actionKey(r, action)
+	if !valid {
+		writeError(w, http.StatusBadRequest, "invalid_request")
 		return
 	}
-	if s.db != nil {
-		if err := s.saveGame(r.Context(), p.id, action, change); err != nil {
+	if key.value != "" && s.db != nil {
+		previous, err := s.readReceipt(r.Context(), p.id, key)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "internal")
+			return
+		}
+		if previous != nil {
+			writeReceipt(w, previous.status, previous.body)
+			return
+		}
+	}
+
+	change, accepted := calculate(p.profile)
+	status, payload := http.StatusOK, change.payload
+	if !accepted {
+		status, payload = http.StatusConflict, map[string]string{"error": "insufficient_seals"}
+	}
+	body, err := json.Marshal(payload)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "internal")
+		return
+	}
+	body = append(body, '\n')
+	if s.db != nil && (accepted || key.value != "") {
+		if err := s.saveGame(r.Context(), p.id, action, change, accepted, key, status, body); err != nil {
 			writeError(w, http.StatusInternalServerError, "internal")
 			return
 		}
 	}
-	p.profile = change.profile
-	writeJSON(w, http.StatusOK, change.payload)
+	if accepted {
+		p.profile = change.profile
+	}
+	writeReceipt(w, status, body)
 }

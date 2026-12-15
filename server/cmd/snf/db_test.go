@@ -135,3 +135,38 @@ func mutate(handler http.Handler, path string, cookie *http.Cookie, body, key st
 	handler.ServeHTTP(w, r)
 	return w
 }
+
+func TestReceiptReplaysOnceAfterRestart(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "retry.db")
+	db, err := openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := routesWithDB(db)
+	guest := request(handler, "POST", "/api/v1/guests", nil)
+	cookie := guest.Result().Cookies()[0]
+	replies := make(chan *httptest.ResponseRecorder, 2)
+	for i := 0; i < 2; i++ {
+		go func() { replies <- mutate(handler, "/api/v1/trips", cookie, `{"route":"farol"}`, "same") }()
+	}
+	one, two := <-replies, <-replies
+	if one.Code != 200 || two.Code != 200 || one.Body.String() != two.Body.String() {
+		t.Fatal("different receipts")
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	db, err = openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	replay := mutate(routesWithDB(db), "/api/v1/trips", cookie, `{"route":"farol"}`, "same")
+	if replay.Code != 200 || replay.Body.String() != one.Body.String() {
+		t.Fatal("receipt lost after restart")
+	}
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM seal_movements").Scan(&count); err != nil || count != 1 {
+		t.Fatalf("duplicate abono: %d %v", count, err)
+	}
+}
