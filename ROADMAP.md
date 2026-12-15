@@ -139,7 +139,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W03.07** Rechazar una clave reutilizada con otra carga. Un 409 deja intacta la última revisión.
 - [x] **W03.08** Unir resolución, abono y recibo en una transacción. Un fallo inyectado antes del commit revierte las tres operaciones.
 - [x] **W03.09** Conservar la clave del envío pendiente en la web. Perder la respuesta y reintentar tras recargar produce un solo cobro.
-- [ ] **W03.10** Probar actualización desde una base vacía y otra poblada. Comparar cuentas y suma de movimientos antes y después.
+- [x] **W03.10** Probar actualización desde una base vacía y otra poblada. Comparar cuentas y suma de movimientos antes y después.
 
 <a id="w04"></a>
 ### W04 · Preparar la primera alfa responsive

@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -218,5 +220,56 @@ func TestReceiptFailureRollsBackEntireTrip(t *testing.T) {
 	}
 	if retried := mutate(h, "/api/v1/trips", cookie, `{"route":"farol"}`, "atomic"); retried.Code != 200 {
 		t.Fatalf("retry after rollback: %d", retried.Code)
+	}
+}
+
+func TestFreshAndPopulatedMigrationAgree(t *testing.T) {
+	populatedPath := filepath.Join(t.TempDir(), "old.db")
+	old, err := sql.Open("sqlite", populatedPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	script, err := migrations.ReadFile("migrations/001_profiles.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.Exec(string(script) + "PRAGMA user_version=1; INSERT INTO profiles(sellos) VALUES(3), (2);"); err != nil {
+		t.Fatal(err)
+	}
+	token := sha256.Sum256([]byte("previous-session"))
+	if _, err := old.Exec("INSERT INTO sessions VALUES(?, 1)", token[:]); err != nil {
+		t.Fatal(err)
+	}
+	if err := old.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, sample := range []struct {
+		path                        string
+		profiles, balance, sessions int
+	}{
+		{filepath.Join(t.TempDir(), "fresh.db"), 0, 0, 0},
+		{populatedPath, 2, 5, 1},
+	} {
+		db, err := openDB(sample.path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var version, count, sum, sessions int
+		if err := db.QueryRow("PRAGMA user_version").Scan(&version); err != nil {
+			t.Fatal(err)
+		}
+		if err := db.QueryRow("SELECT COUNT(*), COALESCE(SUM(sellos),0), (SELECT COUNT(*) FROM sessions) FROM profiles").Scan(&count, &sum, &sessions); err != nil {
+			t.Fatal(err)
+		}
+		if version != 3 || count != sample.profiles || sum != sample.balance || sessions != sample.sessions {
+			t.Errorf("%s: expected schema 3 and preserved data, got %d/%d/%d/%d", sample.path, version, count, sum, sessions)
+		}
+		if _, err := db.Exec("INSERT INTO profiles DEFAULT VALUES"); err != nil {
+			t.Fatal(err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
