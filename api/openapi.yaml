@@ -106,6 +106,14 @@ paths:
                 $ref: '#/components/schemas/Error'
               example:
                 error: unauthorized
+        '409':
+          description: La clave corresponde a otra acción
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: idempotency_conflict
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
   /api/v1/upgrades:
@@ -133,13 +141,18 @@ paths:
               example:
                 error: unauthorized
         '409':
-          description: insufficient_seals
+          description: Saldo insuficiente o clave ya usada para otra acción
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-              example:
-                error: insufficient_seals
+              examples:
+                balance:
+                  value:
+                    error: insufficient_seals
+                key:
+                  value:
+                    error: idempotency_conflict
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
 components:

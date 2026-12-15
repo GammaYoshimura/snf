@@ -170,3 +170,24 @@ func TestReceiptReplaysOnceAfterRestart(t *testing.T) {
 		t.Fatalf("duplicate abono: %d %v", count, err)
 	}
 }
+
+func TestReceiptRejectsDifferentIntent(t *testing.T) {
+	db, err := openDB(filepath.Join(t.TempDir(), "conflict.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	h := routesWithDB(db)
+	guest := request(h, "POST", "/api/v1/guests", nil)
+	cookie := guest.Result().Cookies()[0]
+	first := mutate(h, "/api/v1/trips", cookie, `{"route":"farol"}`, "key")
+	if first.Code != 200 {
+		t.Fatalf("first: %d", first.Code)
+	}
+	before := request(h, "GET", "/api/v1/me", cookie).Body.String()
+	other := mutate(h, "/api/v1/trips", cookie, `{"route":"boya"}`, "key")
+	after := request(h, "GET", "/api/v1/me", cookie).Body.String()
+	if other.Code != 409 || !strings.Contains(other.Body.String(), "idempotency_conflict") || before != after {
+		t.Fatalf("conflict: %d %s", other.Code, other.Body)
+	}
+}

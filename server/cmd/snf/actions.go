@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -85,6 +86,10 @@ func (s *sessions) apply(w http.ResponseWriter, r *http.Request, p *player, acti
 			return
 		}
 		if previous != nil {
+			if !bytes.Equal(previous.fingerprint, key.fingerprint[:]) {
+				writeError(w, http.StatusConflict, "idempotency_conflict")
+				return
+			}
 			writeReceipt(w, previous.status, previous.body)
 			return
 		}
