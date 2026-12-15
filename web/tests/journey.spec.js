@@ -32,3 +32,17 @@ test('leer o saltar la bitácora da el mismo saldo', async ({ browser }) => {
   }
   expect(await run(true)).toBe(await run(false));
 });
+
+test('dos viajes distintos conservan la mejora sin recargar', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Salir al muelle' }).click();
+  await page.getByRole('button', { name: /Rescatar un farol/ }).click();
+  if (await page.getByRole('button', { name: 'Ver final' }).count()) await page.getByRole('button', { name: 'Ver final' }).click();
+  await page.getByRole('button', { name: 'Volver al muelle' }).click();
+  await page.getByRole('button', { name: /Mejorar luz/ }).click();
+  await expect(page.getByText('Luz: 1')).toBeVisible();
+  await page.getByRole('button', { name: /Perseguir una boya/ }).click();
+  if (await page.getByRole('button', { name: 'Ver final' }).count()) await page.getByRole('button', { name: 'Ver final' }).click();
+  await page.getByRole('button', { name: 'Volver al muelle' }).click();
+  await expect(page.getByText('Luz: 1')).toBeVisible();
+});

@@ -106,7 +106,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.
 - [x] **W01.07** Abonar 3 sellos por victoria o 1 por derrota una sola vez. Un doble toque deja un único movimiento.
 - [x] **W01.08** Vender una mejora de luz por 1 sello. Comprarla aumenta el efecto del siguiente turno y jamás deja saldo negativo.
-- [ ] **W01.09** Permitir repetir con otro encargo sin recargar. Tras dos viajes se conserva la mejora.
+- [x] **W01.09** Permitir repetir con otro encargo sin recargar. Tras dos viajes se conserva la mejora.
 - [ ] **W01.10** Guardar el estado versionado en localStorage. Recargar tras el cobro no permite volver a cobrar.
 - [ ] **W01.11** Cerrar la prueba local con un recorrido de menos de 60 s a 360 y 1280 px. Marcar la partida como demo independiente sin exportación de saldos.
 
