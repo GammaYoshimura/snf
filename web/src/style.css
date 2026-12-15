@@ -12,3 +12,5 @@ button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .routes { display: grid; gap: .75rem; }
 .routes button { text-align: left; }
 .routes span { display: block; font-size: .85rem; font-weight: 400; }
+
+button:disabled { opacity: .55; cursor: not-allowed; }

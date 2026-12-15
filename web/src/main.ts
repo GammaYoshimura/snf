@@ -1,9 +1,10 @@
 import './style.css';
 import { encounter } from './encounter.js';
 import { settleTrip } from './reward.js';
+import { buyLight } from './upgrade.js';
 
 const app = document.querySelector<HTMLElement>('#app')!;
-const guest: { animo: number; sellos: number; rango: number; movements: number[] } = { animo: 12, sellos: 0, rango: 1, movements: [] };
+const guest: { animo: number; sellos: number; rango: number; light: number; movements: number[] } = { animo: 12, sellos: 0, rango: 1, light: 0, movements: [] };
 function showCover() {
   app.innerHTML = `<section class="cover" aria-labelledby="title">
     <p class="eyebrow">Una aventura entre mareas</p><h1 id="title">Las Islas de la Bruma</h1>
@@ -12,11 +13,12 @@ function showCover() {
   document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
 }
 function showDock() {
-  app.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div></section></section>`;
+  app.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p><p>Luz: ${guest.light}</p><button id="upgrade" ${guest.sellos < 1 ? 'disabled' : ''}>Mejorar luz · 1 sello</button></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div></section></section>`;
+  app.querySelector<HTMLButtonElement>('#upgrade')!.addEventListener('click', () => { buyLight(guest); showDock(); });
   app.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => showEncounter(button.dataset.route!)));
 }
 function showEncounter(route: string) {
-  const result = encounter(route, Math.floor(Math.random() * 4294967296));
+  const result = encounter(route, Math.floor(Math.random() * 4294967296), guest.light);
   let visible = 1;
   const trip = { won: result.won, settled: false };
   function render() {
