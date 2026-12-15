@@ -53,3 +53,20 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .route-mark.boya::before {
   clip-path: polygon(50% 0, 62% 18%, 62% 37%, 86% 55%, 94% 91%, 65% 100%, 35% 100%, 6% 91%, 14% 55%, 38% 37%, 38% 18%);
 }
+
+.dock { width: min(100%, 64rem); }
+body:has(.dock) #app { width: min(100%, 64rem); }
+.dock-grid { display: grid; gap: 1rem; }
+.dock-grid > section {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #88a6a64f;
+  border-radius: .9rem;
+  background: #132d37d9;
+}
+.dock-grid h2 { margin-top: 0; font-family: Georgia, serif; }
+.dock-grid p:last-child { margin-bottom: 0; }
+@media (min-width: 64rem) {
+  .dock-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: start; }
+  .dock-log { grid-column: 2; }
+}

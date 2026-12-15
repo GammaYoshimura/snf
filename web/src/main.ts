@@ -11,6 +11,7 @@ const app = document.querySelector<HTMLElement>('#app')!;
 const guest = loadGuest();
 let profile: Profile | undefined;
 let busy = false;
+let lastOutcome: boolean | undefined;
 
 async function connectedAction(action: () => Promise<void>) {
   if (busy) return;
@@ -61,9 +62,10 @@ function showCover() {
 
 function showDock() {
   const state = profile ?? guest;
-  app.innerHTML = `<section class="cover">
+  app.innerHTML = `<section class="dock">
     <p class="eyebrow">${profile ? 'Partida conectada' : 'Demo local · partida independiente'}</p>
     <h1>El muelle</h1><p>El faro espera tu regreso.</p>
+    <div class="dock-grid">
     <section aria-label="Ficha de invitado"><h2>Tu travesía</h2>
       <p>Ánimo: ${state.animo} · Sellos: ${state.sellos} · Rango: ${state.rango}</p>
       <p>Luz: ${state.light}</p>
@@ -75,6 +77,11 @@ function showDock() {
         <button type="button" data-route="boya"><i class="route-mark boya" aria-hidden="true"></i><strong>Perseguir una boya</strong><span>Riesgo alto</span><small>La boya niega haberse fugado. Tiene dos gaviotas de coartada.</small></button>
       </div>
     </section>
+    <section class="dock-log" aria-labelledby="last-travel">
+      <h2 id="last-travel">Bitácora</h2>
+      <p>${lastOutcome === undefined ? 'Todavía no has salido del muelle.' : lastOutcome ? 'Último viaje: victoria.' : 'Último viaje: derrota.'}</p>
+    </section>
+    </div>
     <div id="action-feedback"></div>
   </section>`;
   app.querySelector('#upgrade')!.addEventListener('click', () => {
@@ -110,6 +117,7 @@ function showEncounter(result: Outcome) {
   const trip = { won: result.won, settled: false };
   function render() {
     const finished = visible >= result.events.length;
+    if (finished) lastOutcome = result.won;
     if (finished && !profile && settleTrip(guest, trip)) saveGuest(guest);
     app.innerHTML = `<section class="cover"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1>
       <ol></ol>

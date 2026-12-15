@@ -145,7 +145,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 ### W04 · Preparar la primera alfa responsive
 
 - [x] **W04.01** Diseñar el mapa del muelle con dos rutas de texto accesibles y una silueta original por ruta. Sin imágenes aún se puede viajar.
-- [ ] **W04.02** Distribuir ficha, rutas y bitácora en una columna a 320 px y en dos a 1024 px. El orden de lectura sigue el viaje.
+- [x] **W04.02** Distribuir ficha, rutas y bitácora en una columna a 320 px y en dos a 1024 px. El orden de lectura sigue el viaje.
 - [ ] **W04.03** Fijar áreas táctiles de al menos 44 × 44 CSS px para las acciones principales. Verificarlas con el inspector a 360 px.
 - [ ] **W04.04** Gestionar barras del navegador y safe-area. En horizontal a 667 × 375 el botón de continuar queda alcanzable.
 - [ ] **W04.05** Restaurar foco tras el resumen. Completar dos partidas seguidas usando solo Tab, Enter y Escape.
