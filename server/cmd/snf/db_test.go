@@ -191,3 +191,32 @@ func TestReceiptRejectsDifferentIntent(t *testing.T) {
 		t.Fatalf("conflict: %d %s", other.Code, other.Body)
 	}
 }
+
+func TestReceiptFailureRollsBackEntireTrip(t *testing.T) {
+	db, err := openDB(filepath.Join(t.TempDir(), "atomic.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	h := routesWithDB(db)
+	guest := request(h, "POST", "/api/v1/guests", nil)
+	cookie := guest.Result().Cookies()[0]
+	if _, err := db.Exec(`CREATE TRIGGER reject_receipt BEFORE INSERT ON receipts
+        BEGIN SELECT RAISE(ABORT, 'test failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	failed := mutate(h, "/api/v1/trips", cookie, `{"route":"farol"}`, "atomic")
+	me := request(h, "GET", "/api/v1/me", cookie)
+	var games, movements, receipts, revision int
+	err = db.QueryRow(`SELECT (SELECT COUNT(*) FROM game_actions), (SELECT COUNT(*) FROM seal_movements),
+        (SELECT COUNT(*) FROM receipts), (SELECT revision FROM profiles)`).Scan(&games, &movements, &receipts, &revision)
+	if failed.Code != 500 || me.Body.String() != guest.Body.String() || err != nil || games+movements+receipts+revision != 0 {
+		t.Fatalf("rollback: status=%d games=%d movements=%d receipts=%d revision=%d err=%v", failed.Code, games, movements, receipts, revision, err)
+	}
+	if _, err := db.Exec("DROP TRIGGER reject_receipt"); err != nil {
+		t.Fatal(err)
+	}
+	if retried := mutate(h, "/api/v1/trips", cookie, `{"route":"farol"}`, "atomic"); retried.Code != 200 {
+		t.Fatalf("retry after rollback: %d", retried.Code)
+	}
+}
