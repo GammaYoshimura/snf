@@ -8,3 +8,7 @@ p { line-height: 1.6; }
 
 button { min-height: 48px; border: 0; border-radius: .6rem; padding: .8rem 1.2rem; background: #e6ca82; color: #102e38; font: inherit; font-weight: 700; cursor: pointer; }
 button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+.routes { display: grid; gap: .75rem; }
+.routes button { text-align: left; }
+.routes span { display: block; font-size: .85rem; font-weight: 400; }

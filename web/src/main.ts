@@ -10,6 +10,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
 const guest = { animo: 12, sellos: 0, rango: 1 };
 function showDock() {
-  document.querySelector<HTMLElement>('#app')!.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section></section>`;
+  document.querySelector<HTMLElement>('#app')!.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div><p id="choice" aria-live="polite"></p></section></section>`;
+  document.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('#choice')!.textContent = `Has elegido ${button.dataset.route === 'farol' ? 'rescatar un farol' : 'perseguir una boya'}.`;
+  }));
 }
 document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
