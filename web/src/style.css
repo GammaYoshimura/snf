@@ -14,3 +14,6 @@ button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .routes span { display: block; font-size: .85rem; font-weight: 400; }
 
 button:disabled { opacity: .55; cursor: not-allowed; }
+
+.demo { font-size: .85rem; color: #f7e6b5; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

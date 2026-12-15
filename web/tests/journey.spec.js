@@ -57,3 +57,21 @@ test('el cobro persiste al recargar sin duplicarse', async ({ page }) => {
   await expect(page.getByLabel('Ficha de invitado')).toContainText(`Sellos: ${before.guest.sellos}`);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('snf-demo-v1')).guest.movements)).toEqual(before.guest.movements);
 });
+
+for (const width of [320, 360, 390, 768, 1280, 1440]) {
+  test(`recorrido local completo sin desbordamiento a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width < 500 ? 640 : 800 });
+    const start = Date.now();
+    const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto('/'); await expect(page.getByText('Demo local · partida independiente')).toBeVisible(); await fits();
+    await page.getByRole('button', { name: 'Salir al muelle' }).click(); await fits();
+    await page.getByRole('button', { name: /Rescatar un farol/ }).click(); await fits();
+    if (await page.getByRole('button', { name: 'Ver final' }).count()) await page.getByRole('button', { name: 'Ver final' }).click();
+    await page.getByRole('button', { name: 'Volver al muelle' }).click();
+    await page.getByRole('button', { name: /Mejorar luz/ }).click();
+    await page.getByRole('button', { name: /Perseguir una boya/ }).click();
+    if (await page.getByRole('button', { name: 'Ver final' }).count()) await page.getByRole('button', { name: 'Ver final' }).click();
+    await page.getByRole('button', { name: 'Volver al muelle' }).click(); await expect(page.getByText('Luz: 1')).toBeVisible(); await fits();
+    expect(Date.now() - start).toBeLessThan(60000);
+  });
+}

@@ -8,13 +8,13 @@ const app = document.querySelector<HTMLElement>('#app')!;
 const guest = loadGuest();
 function showCover() {
   app.innerHTML = `<section class="cover" aria-labelledby="title">
-    <p class="eyebrow">Una aventura entre mareas</p><h1 id="title">Las Islas de la Bruma</h1>
-    <p>La niebla ha apagado los faros. Una pequeña luz basta para encontrar el camino de vuelta.</p>
+    <p class="eyebrow">Una aventura entre mareas</p><p class="demo">Demo local · partida independiente</p><h1 id="title">Las Islas de la Bruma</h1>
+    <p>La niebla ha apagado los faros. Una pequeña luz basta para encontrar el camino de vuelta.</p><p>Tu progreso se guarda en este navegador y sus sellos no se pueden transferir a una cuenta.</p>
     <button id="enter" type="button">Salir al muelle</button></section>`;
   document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
 }
 function showDock() {
-  app.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p><p>Luz: ${guest.light}</p><button id="upgrade" ${guest.sellos < 1 ? 'disabled' : ''}>Mejorar luz · 1 sello</button></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div></section></section>`;
+  app.innerHTML = `<section class="cover"><p class="eyebrow">Demo local · partida independiente</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p><p>Luz: ${guest.light}</p><button id="upgrade" ${guest.sellos < 1 ? 'disabled' : ''}>Mejorar luz · 1 sello</button></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div></section></section>`;
   app.querySelector<HTMLButtonElement>('#upgrade')!.addEventListener('click', () => { buyLight(guest); saveGuest(guest); showDock(); });
   app.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => showEncounter(button.dataset.route!)));
 }
