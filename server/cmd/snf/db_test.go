@@ -61,3 +61,28 @@ func TestSQLiteSettingsAndBoundedWriter(t *testing.T) {
 		t.Fatalf("unexpected contention: %v, %v", err, time.Since(start))
 	}
 }
+
+func TestGuestSessionPersistsOnlyDigest(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "session.db")
+	db, err := openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := request(routesWithDB(db), "POST", "/api/v1/guests", nil)
+	token := first.Result().Cookies()[0]
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM sessions WHERE token_hash = ?", []byte(token.Value)).Scan(&count); err != nil || count != 0 {
+		t.Fatalf("literal token stored: %d %v", count, err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	db, err = openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if me := request(routesWithDB(db), "GET", "/api/v1/me", token); me.Code != 200 {
+		t.Fatalf("session lost: %d", me.Code)
+	}
+}

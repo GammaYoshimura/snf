@@ -133,7 +133,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W03.01** Leer SNF_DB y SNF_ADDR al arrancar. Un directorio inválido impide anunciar disponibilidad.
 - [x] **W03.02** Añadir SQLite con controlador Go puro y migración 001 para perfiles y sesiones. Ejecutarla dos veces conserva los datos.
 - [x] **W03.03** Activar claves externas, WAL local, tiempo de espera acotado y un escritor. Un test de contención termina sin espera infinita.
-- [ ] **W03.04** Guardar solo el resumen criptográfico del token. Buscar el token literal en la tabla no devuelve filas.
+- [x] **W03.04** Guardar solo el resumen criptográfico del token. Buscar el token literal en la tabla no devuelve filas.
 - [ ] **W03.05** Persistir viajes, mejoras y libro de sellos con relación al perfil. Reiniciar Go recupera el último saldo y turno.
 - [ ] **W03.06** Introducir Idempotency-Key por acción con clave única por jugador y huella del cuerpo. Repetir la petición devuelve la respuesta original.
 - [ ] **W03.07** Rechazar una clave reutilizada con otra carga. Un 409 deja intacta la última revisión.
