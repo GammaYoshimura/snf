@@ -45,3 +45,22 @@ func (s *sessions) travel(runtime gameRuntime) http.HandlerFunc {
 		writeJSON(w, http.StatusOK, result)
 	}
 }
+
+func (s *sessions) upgrade(w http.ResponseWriter, r *http.Request) {
+	p := s.requirePlayer(w, r)
+	if p == nil {
+		return
+	}
+	p.mu.Lock()
+	if p.profile.Sellos < 1 {
+		p.mu.Unlock()
+		writeError(w, http.StatusConflict, "insufficient_seals")
+		return
+	}
+	p.profile.Sellos--
+	p.profile.Light++
+	p.profile.Revision++
+	state := p.profile
+	p.mu.Unlock()
+	writeJSON(w, http.StatusOK, state)
+}
