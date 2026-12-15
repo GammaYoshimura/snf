@@ -151,7 +151,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W04.05** Restaurar foco tras el resumen. Completar dos partidas seguidas usando solo Tab, Enter y Escape.
 - [x] **W04.06** Anunciar el resultado con una región viva. Un lector recibe un único mensaje por cobro.
 - [x] **W04.07** Añadir modo de movimiento reducido. Con prefers-reduced-motion el resultado se muestra sin esperas.
-- [ ] **W04.08** Distinguir carga, vacío, desconexión y conflicto. Forzar los cuatro estados no borra el último perfil válido.
+- [x] **W04.08** Distinguir carga, vacío, desconexión y conflicto. Forzar los cuatro estados no borra el último perfil válido.
 - [ ] **W04.09** Probar zoom al 200 % y nombres de 32 caracteres. Costes, saldos y acciones no se superponen.
 - [ ] **W04.10** Automatizar viaje, compra y recarga con Playwright a 320, 390, 768 y 1440 px. Fallar si hay desbordamiento horizontal.
 

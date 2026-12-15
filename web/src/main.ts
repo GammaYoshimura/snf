@@ -1,5 +1,5 @@
 import './style.css';
-import { api, type Outcome, type Profile } from './api';
+import { ApiError, api, type Outcome, type Profile } from './api';
 import { encounter } from './encounter.js';
 import { settleTrip } from './reward.js';
 import { buyLight } from './upgrade.js';
@@ -19,20 +19,27 @@ async function connectedAction(action: () => Promise<void>) {
   if (busy) return;
   busy = true;
   const feedback = app.querySelector<HTMLElement>('#action-feedback')!;
-  feedback.replaceChildren();
-  app.setAttribute('aria-busy', 'true');
+  const message = document.createElement('p');
+  message.setAttribute('role', 'status');
+  message.textContent = 'Cargando…';
+  feedback.replaceChildren(message);
   try {
     await action();
-  } catch {
-    feedback.textContent = 'No se pudo completar la acción. ';
+  } catch (error) {
+    const conflict = error instanceof ApiError && error.status === 409;
+    message.textContent = conflict
+      ? 'Conflicto en la partida. Actualiza la ficha para continuar.'
+      : 'Conexión interrumpida. Puedes volver a intentarlo.';
     const retry = document.createElement('button');
-    retry.textContent = 'Reintentar';
-    retry.addEventListener('click', () => void connectedAction(action));
+    retry.textContent = conflict ? 'Actualizar ficha' : 'Reintentar';
+    retry.addEventListener('click', () => void connectedAction(conflict ? async () => {
+      profile = await api<Profile>('me');
+      showDock(true);
+    } : action));
     feedback.append(retry);
     retry.focus();
   } finally {
     busy = false;
-    app.removeAttribute('aria-busy');
   }
 }
 
@@ -49,7 +56,11 @@ function showCover() {
   if (status) void serverAvailable().then(available => {
     status.textContent = available ? 'Servidor disponible' : 'Servidor no disponible · demo local disponible';
   });
-  app.querySelector('#enter')!.addEventListener('click', () => showDock());
+  app.querySelector('#enter')!.addEventListener('click', () => {
+    if (busy) return;
+    profile = undefined;
+    showDock();
+  });
   app.querySelector('#connect')?.addEventListener('click', () => void connectedAction(async () => {
     const pending = pendingAction();
     if (pending) {
@@ -115,8 +126,12 @@ function showDock(restoreRoute = false) {
 async function finishPending(pending: Parameters<typeof sendPending>[0]) {
   const result = await sendPending(pending);
   if (!profile || result.profile.revision >= profile.revision) profile = result.profile;
-  if (result.trip) showEncounter(result.trip);
-  else showDock();
+  if (result.trip) {
+    if (pending.kind === 'travel') activeRoute = pending.route;
+    showEncounter(result.trip);
+  } else {
+    showDock();
+  }
 }
 
 function showEncounter(result: Outcome) {
