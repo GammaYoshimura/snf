@@ -87,7 +87,7 @@ function showDock(restoreRoute = false) {
     </section>
     <section aria-labelledby="routes"><h2 id="routes">Cartas del muelle</h2>
       <div class="routes">
-        <button type="button" data-route="farol"><i class="route-mark farol" aria-hidden="true"></i><strong>Rescatar un farol</strong><span>Riesgo bajo</span><small>La muy seria Capitana Marea lo vio parpadear entre las rocas.</small></button>
+        <button type="button" data-route="farol"><i class="route-mark farol" aria-hidden="true"></i><strong>Rescatar un farol</strong><span>Riesgo bajo</span><small><b class="quest-name">Capitana Rizos de Aguamarina III</b> lo vio parpadear entre las rocas.</small></button>
         <button type="button" data-route="boya"><i class="route-mark boya" aria-hidden="true"></i><strong>Perseguir una boya</strong><span>Riesgo alto</span><small>La boya niega haberse fugado. Tiene dos gaviotas de coartada.</small></button>
       </div>
     </section>

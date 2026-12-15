@@ -100,3 +100,7 @@ body {
   from { opacity: .7; transform: translateY(.35rem); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.dock-grid, .routes, .routes button, #action-feedback { overflow-wrap: anywhere; }
+.routes button { min-width: 44px; }
+.quest-name { font-weight: 700; }
