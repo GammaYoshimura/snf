@@ -92,3 +92,11 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .encounter-enter { animation: enter-log 180ms ease-out both; }
+}
+@keyframes enter-log {
+  from { opacity: .7; transform: translateY(.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

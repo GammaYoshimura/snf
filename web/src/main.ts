@@ -122,7 +122,8 @@ async function finishPending(pending: Parameters<typeof sendPending>[0]) {
 function showEncounter(result: Outcome) {
   announcement.textContent = '';
   let announced = false;
-  let visible = 1;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = reduceMotion ? result.events.length : 1;
   const trip = { won: result.won, settled: false };
   function render() {
     const finished = visible >= result.events.length;
@@ -134,7 +135,7 @@ function showEncounter(result: Outcome) {
       const seals = reward === 1 ? 'sello' : 'sellos';
       announcement.textContent = `${result.won ? 'Victoria' : 'Derrota'}. Recibes ${reward} ${seals}. Saldo: ${(profile ?? guest).sellos}.`;
     }
-    app.innerHTML = `<section class="cover"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1>
+    app.innerHTML = `<section class="cover encounter ${visible === 1 && !reduceMotion ? 'encounter-enter' : ''}"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1>
       <ol></ol>
       ${finished ? `<h2>${result.won ? 'Victoria' : 'Derrota'}</h2><p>Sellos: ${(profile ?? guest).sellos}</p><button id="dock">Volver al muelle</button>` : '<button id="next">Siguiente</button> <button id="end">Ver final</button>'}
     </section>`;
