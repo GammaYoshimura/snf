@@ -117,7 +117,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 
 - [x] **W02.01** Crear server/go.mod y cmd/snf. GET /api/v1/healthz responde 200 en 127.0.0.1:8080 sin abrir interfaces externas.
 - [x] **W02.02** Conectar el proxy de Vite a /api. La vista de desarrollo distingue servidor disponible de demo explícita.
-- [ ] **W02.03** Especificar en api/openapi.yaml el invitado, el estado, un viaje y una compra. Validar ejemplos de éxito y error con un lector OpenAPI.
+- [x] **W02.03** Especificar en api/openapi.yaml el invitado, el estado, un viaje y una compra. Validar ejemplos de éxito y error con un lector OpenAPI.
 - [ ] **W02.04** Portar el combate a una función pura de Go. Los dos casos de W01 dan el mismo resultado con sus semillas de prueba.
 - [ ] **W02.05** Encapsular reloj y aleatoriedad en el servidor. Cambiar la hora del navegador no modifica el turno de prueba.
 - [ ] **W02.06** Emitir una sesión invitada opaca por POST /api/v1/guests. Dos navegadores reciben identidades distintas.
