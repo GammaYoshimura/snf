@@ -82,3 +82,13 @@ body {
   body { align-items: start; }
   h1 { margin-block: .3em; font-size: clamp(2rem, 7vw, 3.5rem); }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

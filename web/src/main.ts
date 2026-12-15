@@ -9,6 +9,7 @@ import { pendingAction, prepareAction, sendPending } from './pending';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const guest = loadGuest();
+const announcement = document.querySelector<HTMLElement>('#announcement')!;
 let profile: Profile | undefined;
 let busy = false;
 let lastOutcome: boolean | undefined;
@@ -119,12 +120,20 @@ async function finishPending(pending: Parameters<typeof sendPending>[0]) {
 }
 
 function showEncounter(result: Outcome) {
+  announcement.textContent = '';
+  let announced = false;
   let visible = 1;
   const trip = { won: result.won, settled: false };
   function render() {
     const finished = visible >= result.events.length;
     if (finished) lastOutcome = result.won;
     if (finished && !profile && settleTrip(guest, trip)) saveGuest(guest);
+    if (finished && !announced) {
+      announced = true;
+      const reward = result.reward ?? (result.won ? 3 : 1);
+      const seals = reward === 1 ? 'sello' : 'sellos';
+      announcement.textContent = `${result.won ? 'Victoria' : 'Derrota'}. Recibes ${reward} ${seals}. Saldo: ${(profile ?? guest).sellos}.`;
+    }
     app.innerHTML = `<section class="cover"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1>
       <ol></ol>
       ${finished ? `<h2>${result.won ? 'Victoria' : 'Derrota'}</h2><p>Sellos: ${(profile ?? guest).sellos}</p><button id="dock">Volver al muelle</button>` : '<button id="next">Siguiente</button> <button id="end">Ver final</button>'}
