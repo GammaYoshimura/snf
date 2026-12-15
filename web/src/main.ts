@@ -1,20 +1,31 @@
 import './style.css';
 import { encounter } from './encounter.js';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <section class="cover" aria-labelledby="title">
-    <p class="eyebrow">Una aventura entre mareas</p>
-    <h1 id="title">Las Islas de la Bruma</h1>
-    <p>La niebla ha apagado los faros. Una pequeña luz basta para encontrar el camino de vuelta.</p>
-  <button id="enter" type="button">Salir al muelle</button>
-  </section>`;
-
+const app = document.querySelector<HTMLElement>('#app')!;
 const guest = { animo: 12, sellos: 0, rango: 1 };
-function showDock() {
-  document.querySelector<HTMLElement>('#app')!.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div><p id="choice" aria-live="polite"></p></section></section>`;
-  document.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => {
-    const result = encounter(button.dataset.route!, Math.floor(Math.random() * 4294967296));
-    document.querySelector<HTMLElement>('#choice')!.textContent = `${result.events.join(' ')} ${result.won ? 'Victoria' : 'Derrota'}.`; 
-  }));
+function showCover() {
+  app.innerHTML = `<section class="cover" aria-labelledby="title">
+    <p class="eyebrow">Una aventura entre mareas</p><h1 id="title">Las Islas de la Bruma</h1>
+    <p>La niebla ha apagado los faros. Una pequeña luz basta para encontrar el camino de vuelta.</p>
+    <button id="enter" type="button">Salir al muelle</button></section>`;
+  document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
 }
-document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
+function showDock() {
+  app.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section><section aria-labelledby="routes"><h2 id="routes">Elige un encargo</h2><div class="routes"><button type="button" data-route="farol">Rescatar un farol <span>Riesgo bajo</span></button><button type="button" data-route="boya">Perseguir una boya <span>Riesgo alto</span></button></div></section></section>`;
+  app.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => showEncounter(button.dataset.route!)));
+}
+function showEncounter(route: string) {
+  const result = encounter(route, Math.floor(Math.random() * 4294967296));
+  let visible = 1;
+  let settled = false;
+  function render() {
+    const finished = visible >= result.events.length;
+    if (finished && !settled) { guest.sellos += result.won ? 3 : 1; settled = true; }
+    app.innerHTML = `<section class="cover"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1><ol>${result.events.slice(0, visible).map(event => `<li>${event}</li>`).join('')}</ol>${finished ? `<h2>${result.won ? 'Victoria' : 'Derrota'}</h2><p>Sellos: ${guest.sellos}</p><button id="dock">Volver al muelle</button>` : '<button id="next">Siguiente</button> <button id="end">Ver final</button>'}</section>`;
+    app.querySelector<HTMLButtonElement>('#next')?.addEventListener('click', () => { visible++; render(); });
+    app.querySelector<HTMLButtonElement>('#end')?.addEventListener('click', () => { visible = result.events.length; render(); });
+    app.querySelector<HTMLButtonElement>('#dock')?.addEventListener('click', showDock);
+  }
+  render();
+}
+showCover();

@@ -103,7 +103,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W01.03** Crear una partida invitada local con 12 de ánimo, 0 sellos y rango 1. La ficha muestra los tres valores.
 - [x] **W01.04** Ofrecer dos encargos instantáneos, rescatar un farol o perseguir una boya. Se ve el riesgo y se elige con dedo o teclado.
 - [x] **W01.05** Resolver un encuentro automático local de hasta cinco intercambios. Una semilla de prueba gana y otra pierde sin bloquear el turno.
-- [ ] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.
+- [x] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.
 - [ ] **W01.07** Abonar 3 sellos por victoria o 1 por derrota una sola vez. Un doble toque deja un único movimiento.
 - [ ] **W01.08** Vender una mejora de luz por 1 sello. Comprarla aumenta el efecto del siguiente turno y jamás deja saldo negativo.
 - [ ] **W01.09** Permitir repetir con otro encargo sin recargar. Tras dos viajes se conserva la mejora.

@@ -16,5 +16,19 @@ test('dos encargos muestran riesgo y se eligen con teclado', async ({ page }) =>
   await expect(page.getByRole('button', { name: /Rescatar un farol.*Riesgo bajo/ })).toBeVisible();
   const boya = page.getByRole('button', { name: /Perseguir una boya.*Riesgo alto/ });
   await boya.focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('#choice')).toContainText('Intercambio 1');
+  await expect(page.getByText('Intercambio 1', { exact: false })).toBeVisible();
+});
+
+test('leer o saltar la bitácora da el mismo saldo', async ({ browser }) => {
+  async function run(skip) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.addInitScript(() => { Math.random = () => 0.123; });
+    await page.goto('/'); await page.getByRole('button', { name: 'Salir al muelle' }).click();
+    await page.getByRole('button', { name: /Rescatar un farol/ }).click();
+    if (skip) { if (await page.getByRole('button', { name: 'Ver final' }).count()) await page.getByRole('button', { name: 'Ver final' }).click(); }
+    else while (await page.getByRole('button', { name: 'Siguiente' }).count()) await page.getByRole('button', { name: 'Siguiente' }).click();
+    const balance = await page.getByText(/Sellos:/).textContent(); await context.close(); return balance;
+  }
+  expect(await run(true)).toBe(await run(false));
 });
