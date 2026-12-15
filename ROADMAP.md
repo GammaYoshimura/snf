@@ -28,7 +28,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 ## Preparación del repositorio
 
 - [x] **D001** Publicar este plan ordenado. Comprobar identificadores únicos y recuentos por plataforma.
-- [ ] **D002** Publicar un AI_HANDOFF.md reutilizable. Incluye arranque, elección de tarea, pruebas, commit, push y recuperación de interrupciones.
+- [x] **D002** Publicar un AI_HANDOFF.md reutilizable. Incluye arranque, elección de tarea, pruebas, commit, push y recuperación de interrupciones.
 - [ ] **D003** Entregar ops/install.sh y guía de despliegue. Validar sintaxis Bash y precondiciones sin operar el VPS.
 - [ ] **D004** Entregar ops/data.sh para copia y restauración en destino vacío. Probar integridad y rechazo de sobrescritura sobre datos de ensayo.
 - [ ] **D005** Automatizar lectura y validación de las casillas. Verificar el recuento y la elección de primera tarea con pruebas locales.
