@@ -104,7 +104,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W01.04** Ofrecer dos encargos instantáneos, rescatar un farol o perseguir una boya. Se ve el riesgo y se elige con dedo o teclado.
 - [x] **W01.05** Resolver un encuentro automático local de hasta cinco intercambios. Una semilla de prueba gana y otra pierde sin bloquear el turno.
 - [x] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.
-- [ ] **W01.07** Abonar 3 sellos por victoria o 1 por derrota una sola vez. Un doble toque deja un único movimiento.
+- [x] **W01.07** Abonar 3 sellos por victoria o 1 por derrota una sola vez. Un doble toque deja un único movimiento.
 - [ ] **W01.08** Vender una mejora de luz por 1 sello. Comprarla aumenta el efecto del siguiente turno y jamás deja saldo negativo.
 - [ ] **W01.09** Permitir repetir con otro encargo sin recargar. Tras dos viajes se conserva la mejora.
 - [ ] **W01.10** Guardar el estado versionado en localStorage. Recargar tras el cobro no permite volver a cobrar.
@@ -698,6 +698,8 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 
 <a id="servidor"></a>
 ## Servidor y traslado
+
+**Acceso SSH (15-12-2026):** `ssh snf` funciona desde este equipo. La conexión se ha comprobado sin modificar el servidor; la instalación y el despliegue reales siguen pendientes de W05.
 
 **Destino** · Ubuntu Server 26.04 LTS limpio, 2 vCPU, 2 GB de RAM y 30 GB de disco total, con un archivo de intercambio de 4 GiB dentro de ese disco. Dominio `snf.albertosolar.me`. La swap es un margen de emergencia. La carga normal debe caber en memoria.
 

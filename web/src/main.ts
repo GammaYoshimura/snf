@@ -1,8 +1,9 @@
 import './style.css';
 import { encounter } from './encounter.js';
+import { settleTrip } from './reward.js';
 
 const app = document.querySelector<HTMLElement>('#app')!;
-const guest = { animo: 12, sellos: 0, rango: 1 };
+const guest: { animo: number; sellos: number; rango: number; movements: number[] } = { animo: 12, sellos: 0, rango: 1, movements: [] };
 function showCover() {
   app.innerHTML = `<section class="cover" aria-labelledby="title">
     <p class="eyebrow">Una aventura entre mareas</p><h1 id="title">Las Islas de la Bruma</h1>
@@ -17,10 +18,10 @@ function showDock() {
 function showEncounter(route: string) {
   const result = encounter(route, Math.floor(Math.random() * 4294967296));
   let visible = 1;
-  let settled = false;
+  const trip = { won: result.won, settled: false };
   function render() {
     const finished = visible >= result.events.length;
-    if (finished && !settled) { guest.sellos += result.won ? 3 : 1; settled = true; }
+    if (finished) settleTrip(guest, trip);
     app.innerHTML = `<section class="cover"><p class="eyebrow">Bitácora de viaje</p><h1>En la bruma</h1><ol>${result.events.slice(0, visible).map(event => `<li>${event}</li>`).join('')}</ol>${finished ? `<h2>${result.won ? 'Victoria' : 'Derrota'}</h2><p>Sellos: ${guest.sellos}</p><button id="dock">Volver al muelle</button>` : '<button id="next">Siguiente</button> <button id="end">Ver final</button>'}</section>`;
     app.querySelector<HTMLButtonElement>('#next')?.addEventListener('click', () => { visible++; render(); });
     app.querySelector<HTMLButtonElement>('#end')?.addEventListener('click', () => { visible = result.events.length; render(); });

@@ -7,3 +7,12 @@ test('dos semillas cubren victoria y derrota, con cinco turnos como máximo', () 
   assert.ok(samples.every(x => x.events.length <= 5 && x.events.length > 0));
   assert.deepEqual(encounter('boya', 42), encounter('boya', 42));
 });
+
+import { settleTrip } from '../src/reward.js';
+test('la victoria y la derrota solo se abonan una vez', () => {
+  for (const [won, amount] of [[true, 3], [false, 1]]) {
+    const guest = { sellos: 0, movements: [] }; const trip = { won, settled: false };
+    assert.equal(settleTrip(guest, trip), true); assert.equal(settleTrip(guest, trip), false);
+    assert.equal(guest.sellos, amount); assert.deepEqual(guest.movements, [amount]);
+  }
+});
