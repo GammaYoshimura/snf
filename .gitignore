@@ -26,3 +26,6 @@ server/snf.exe
 
 web/test-results/
 web/playwright-report/
+/server/game.db
+/server/game.db-wal
+/server/game.db-shm

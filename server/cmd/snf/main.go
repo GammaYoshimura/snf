@@ -27,5 +27,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Fatal(http.ListenAndServe(cfg.addr, routes()))
+	db, err := openDB(cfg.dbPath)
+	if err != nil {
+		log.Fatal(err)
+	}
+	err = http.ListenAndServe(cfg.addr, routes())
+	db.Close()
+	log.Fatal(err)
 }
