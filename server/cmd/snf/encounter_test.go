@@ -3,6 +3,7 @@ package main
 import (
 	"slices"
 	"testing"
+	"time"
 )
 
 func TestEncounterMatchesDemo(t *testing.T) {
@@ -29,5 +30,16 @@ func TestEncounterMatchesDemo(t *testing.T) {
 		if got.Won != sample.won || !slices.Equal(got.Events, sample.events) {
 			t.Errorf("seed %d: %+v", sample.seed, got)
 		}
+	}
+}
+
+func TestRuntimeUsesServerInputs(t *testing.T) {
+	serverTime := time.Date(2026, 12, 15, 17, 0, 0, 0, time.FixedZone("local", 3600))
+	runtime := gameRuntime{now: func() time.Time { return serverTime }, seed: func() uint32 { return 3 }}
+	first := runtime.resolve("farol", 0)
+	browserTime := serverTime.Add(12 * time.Hour)
+	second := runtime.resolve("farol", 0)
+	if !first.Won || !slices.Equal(first.Events, second.Events) || first.At != second.At || first.At.Location() != time.UTC || first.At.Equal(browserTime) {
+		t.Fatalf("unexpected resolution: %+v / %+v", first, second)
 	}
 }
