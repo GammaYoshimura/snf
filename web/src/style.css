@@ -70,3 +70,5 @@ body:has(.dock) #app { width: min(100%, 64rem); }
   .dock-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: start; }
   .dock-log { grid-column: 2; }
 }
+
+button { min-inline-size: 44px; min-block-size: 44px; touch-action: manipulation; }
