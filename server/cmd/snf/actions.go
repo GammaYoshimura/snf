@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"time"
 )
 
 type tripRequest struct {
@@ -15,6 +16,13 @@ type tripResult struct {
 	Won     bool     `json:"won"`
 	Reward  int      `json:"reward"`
 	Profile profile  `json:"profile"`
+}
+
+type gameChange struct {
+	profile profile
+	payload any
+	delta   int
+	at      time.Time
 }
 
 func (s *sessions) travel(runtime gameRuntime) http.HandlerFunc {
@@ -32,17 +40,17 @@ func (s *sessions) travel(runtime gameRuntime) http.HandlerFunc {
 			return
 		}
 
-		p.mu.Lock()
-		outcome := runtime.resolve(input.Route, p.profile.Light)
-		reward := 1
-		if outcome.Won {
-			reward = 3
-		}
-		p.profile.Sellos += reward
-		p.profile.Revision++
-		result := tripResult{outcome.Events, outcome.Won, reward, p.profile}
-		p.mu.Unlock()
-		writeJSON(w, http.StatusOK, result)
+		s.apply(w, r, p, input.Route, func(state profile) (gameChange, bool) {
+			outcome := runtime.resolve(input.Route, state.Light)
+			reward := 1
+			if outcome.Won {
+				reward = 3
+			}
+			state.Sellos += reward
+			state.Revision++
+			result := tripResult{outcome.Events, outcome.Won, reward, state}
+			return gameChange{state, result, reward, outcome.At}, true
+		})
 	}
 }
 
@@ -51,16 +59,31 @@ func (s *sessions) upgrade(w http.ResponseWriter, r *http.Request) {
 	if p == nil {
 		return
 	}
+	s.apply(w, r, p, "light", func(state profile) (gameChange, bool) {
+		if state.Sellos < 1 {
+			return gameChange{}, false
+		}
+		state.Sellos--
+		state.Light++
+		state.Revision++
+		return gameChange{state, state, -1, liveRuntime().now().UTC()}, true
+	})
+}
+
+func (s *sessions) apply(w http.ResponseWriter, r *http.Request, p *player, action string, calculate func(profile) (gameChange, bool)) {
 	p.mu.Lock()
-	if p.profile.Sellos < 1 {
-		p.mu.Unlock()
+	defer p.mu.Unlock()
+	change, accepted := calculate(p.profile)
+	if !accepted {
 		writeError(w, http.StatusConflict, "insufficient_seals")
 		return
 	}
-	p.profile.Sellos--
-	p.profile.Light++
-	p.profile.Revision++
-	state := p.profile
-	p.mu.Unlock()
-	writeJSON(w, http.StatusOK, state)
+	if s.db != nil {
+		if err := s.saveGame(r.Context(), p.id, action, change); err != nil {
+			writeError(w, http.StatusInternalServerError, "internal")
+			return
+		}
+	}
+	p.profile = change.profile
+	writeJSON(w, http.StatusOK, change.payload)
 }

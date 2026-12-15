@@ -1,7 +1,11 @@
 package main
 
 import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -85,4 +89,49 @@ func TestGuestSessionPersistsOnlyDigest(t *testing.T) {
 	if me := request(routesWithDB(db), "GET", "/api/v1/me", token); me.Code != 200 {
 		t.Fatalf("session lost: %d", me.Code)
 	}
+}
+
+func TestGamePersistsAcrossRestart(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "game.db")
+	db, err := openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := routesWithDB(db)
+	guest := request(handler, "POST", "/api/v1/guests", nil)
+	cookie := guest.Result().Cookies()[0]
+	trip := mutate(handler, "/api/v1/trips", cookie, `{"route":"farol"}`, "")
+	upgrade := mutate(handler, "/api/v1/upgrades", cookie, "", "")
+	if trip.Code != 200 || upgrade.Code != 200 {
+		t.Fatalf("%d: %s / %d: %s", trip.Code, trip.Body, upgrade.Code, upgrade.Body)
+	}
+	db.Close()
+	db, err = openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	me := request(routesWithDB(db), "GET", "/api/v1/me", cookie)
+	if me.Body.String() != upgrade.Body.String() {
+		t.Fatalf("profile lost: %s", me.Body)
+	}
+	var actions, delta, revision int
+	if err := db.QueryRow("SELECT COUNT(*), SUM(delta), MAX(revision) FROM seal_movements").Scan(&actions, &delta, &revision); err != nil {
+		t.Fatal(err)
+	}
+	var state profile
+	if err := json.Unmarshal(me.Body.Bytes(), &state); err != nil || actions != 2 || delta != state.Sellos || revision != 2 || state.Light != 1 {
+		t.Fatalf("ledger mismatch: actions=%d delta=%d revision=%d state=%+v err=%v", actions, delta, revision, state, err)
+	}
+}
+
+func mutate(handler http.Handler, path string, cookie *http.Cookie, body, key string) *httptest.ResponseRecorder {
+	r := httptest.NewRequest("POST", path, strings.NewReader(body))
+	r.AddCookie(cookie)
+	if key != "" {
+		r.Header.Set("Idempotency-Key", key)
+	}
+	w := httptest.NewRecorder()
+	handler.ServeHTTP(w, r)
+	return w
 }
