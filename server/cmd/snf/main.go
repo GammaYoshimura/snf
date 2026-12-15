@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 )
 
 const address = "127.0.0.1:8080"
@@ -22,6 +23,9 @@ func routes() http.Handler {
 }
 
 func main() {
-	log.Printf("SNF escuchando en %s", address)
-	log.Fatal(http.ListenAndServe(address, routes()))
+	cfg, err := readConfig(os.Getenv)
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Fatal(http.ListenAndServe(cfg.addr, routes()))
 }
