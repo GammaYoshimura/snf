@@ -1,4 +1,5 @@
 import './style.css';
+import { serverAvailable } from './connection';
 import { encounter } from './encounter.js';
 import { settleTrip } from './reward.js';
 import { buyLight } from './upgrade.js';
@@ -10,7 +11,11 @@ function showCover() {
   app.innerHTML = `<section class="cover" aria-labelledby="title">
     <p class="eyebrow">Una aventura entre mareas</p><p class="demo">Demo local · partida independiente</p><h1 id="title">Las Islas de la Bruma</h1>
     <p>La niebla ha apagado los faros. Una pequeña luz basta para encontrar el camino de vuelta.</p><p>Tu progreso se guarda en este navegador y sus sellos no se pueden transferir a una cuenta.</p>
-    <button id="enter" type="button">Salir al muelle</button></section>`;
+    ${import.meta.env.DEV ? '<p id="connection" role="status">Comprobando conexión…</p>' : ''}<button id="enter" type="button">Salir al muelle</button></section>`;
+  const status = app.querySelector('#connection');
+  if (status) void serverAvailable().then(available => {
+    status.textContent = available ? 'Servidor disponible · puedes jugar la demo local' : 'Servidor no disponible · demo local disponible';
+  });
   document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);
 }
 function showDock() {
