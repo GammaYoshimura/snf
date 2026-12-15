@@ -75,3 +75,23 @@ for (const width of [320, 360, 390, 768, 1280, 1440]) {
     expect(Date.now() - start).toBeLessThan(60000);
   });
 }
+
+test('un fallo del modo conectado conserva el saldo y permite reintentar', async ({ page }) => {
+  const profile = { animo: 12, sellos: 3, rango: 1, light: 0, revision: 1 };
+  await page.route('**/api/v1/guests', route => route.fulfill({ json: profile }));
+  let attempts = 0;
+  await page.route('**/api/v1/trips', route => {
+    attempts++;
+    if (attempts === 1) return route.abort();
+    return route.fulfill({ json: { events: ['Intercambio 1'], won: true, reward: 3, profile: { ...profile, sellos: 6 } } });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Jugar en el servidor' }).click();
+  await page.getByRole('button', { name: /Rescatar un farol/ }).click();
+  const retry = page.getByRole('button', { name: 'Reintentar' });
+  await expect(retry).toBeVisible();
+  await expect(page.getByLabel('Ficha de invitado')).toContainText('Sellos: 3');
+  await retry.click();
+  await expect(page.getByText('Sellos: 6')).toBeVisible();
+  expect(attempts).toBe(2);
+});

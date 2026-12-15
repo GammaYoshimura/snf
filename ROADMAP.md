@@ -125,7 +125,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W02.08** Exponer GET /api/v1/me con saldo, luz y revisión. Una petición sin sesión recibe 401.
 - [x] **W02.09** Resolver POST /api/v1/trips con el identificador de encargo. Enviar una recompensa inventada falla sin alterar el estado.
 - [x] **W02.10** Implementar POST /api/v1/upgrades. Dos compras con el último sello dejan una compra válida y un rechazo.
-- [ ] **W02.11** Cambiar el adaptador web al servidor. En modo conectado, al interrumpir Go se ve «Reintentar» y el saldo queda intacto.
+- [x] **W02.11** Cambiar el adaptador web al servidor. En modo conectado, al interrumpir Go se ve «Reintentar» y el saldo queda intacto.
 
 <a id="w03"></a>
 ### W03 · Conservar la partida y los cobros
