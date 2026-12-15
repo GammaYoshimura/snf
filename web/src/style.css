@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+:root { font-family: system-ui, sans-serif; color: #f7f1df; background: #102e38; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(circle at 75% 15%, #53787a, transparent 40%), linear-gradient(#1b4652, #0b202b); }
+.cover { max-width: 40rem; }
+.eyebrow { color: #e6ca82; text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 700; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.05; margin: .5em 0; }
+p { line-height: 1.6; }

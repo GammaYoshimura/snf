@@ -1,0 +1,20 @@
+{
+  "name": "islas-de-la-bruma",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.4.1"
+  },
+  "private": true,
+  "type": "module"
+}
