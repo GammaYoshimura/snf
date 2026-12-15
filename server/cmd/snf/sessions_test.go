@@ -48,3 +48,15 @@ func TestSeparatePlayers(t *testing.T) {
 		t.Fatal("players share a profile")
 	}
 }
+
+func TestMeRequiresSession(t *testing.T) {
+	handler := routes()
+	if w := request(handler, "GET", "/api/v1/me", nil); w.Code != 401 {
+		t.Fatalf("anonymous status: %d", w.Code)
+	}
+	created := request(handler, "POST", "/api/v1/guests", nil)
+	me := request(handler, "GET", "/api/v1/me", created.Result().Cookies()[0])
+	if me.Code != 200 || me.Body.String() != created.Body.String() {
+		t.Fatalf("profile mismatch: %d %s", me.Code, me.Body.String())
+	}
+}

@@ -69,3 +69,22 @@ func (s *sessions) open(w http.ResponseWriter, r *http.Request) {
 	http.SetCookie(w, &http.Cookie{Name: sessionName, Value: token, Path: "/api/v1", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: r.TLS != nil})
 	writeJSON(w, http.StatusCreated, initial)
 }
+
+func (s *sessions) me(w http.ResponseWriter, r *http.Request) {
+	p := s.requirePlayer(w, r)
+	if p != nil {
+		writeJSON(w, http.StatusOK, p.snapshot())
+	}
+}
+
+func (s *sessions) requirePlayer(w http.ResponseWriter, r *http.Request) *player {
+	p := s.playerFor(r)
+	if p == nil {
+		writeError(w, http.StatusUnauthorized, "unauthorized")
+	}
+	return p
+}
+
+func writeError(w http.ResponseWriter, status int, code string) {
+	writeJSON(w, status, map[string]string{"error": code})
+}
