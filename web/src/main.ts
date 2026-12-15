@@ -1,10 +1,11 @@
 import './style.css';
-import { api, type Outcome, type Profile, type Trip } from './api';
+import { api, type Outcome, type Profile } from './api';
 import { encounter } from './encounter.js';
 import { settleTrip } from './reward.js';
 import { buyLight } from './upgrade.js';
 import { loadGuest, saveGuest } from './storage.js';
 import { serverAvailable } from './connection';
+import { pendingAction, prepareAction, sendPending } from './pending';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const guest = loadGuest();
@@ -47,8 +48,14 @@ function showCover() {
   });
   app.querySelector('#enter')!.addEventListener('click', showDock);
   app.querySelector('#connect')?.addEventListener('click', () => void connectedAction(async () => {
-    profile = await api<Profile>('guests', 'POST');
-    showDock();
+    const pending = pendingAction();
+    if (pending) {
+      profile = await api<Profile>('me');
+      await finishPending(pending);
+    } else {
+      profile = await api<Profile>('guests', 'POST');
+      showDock();
+    }
   }));
 }
 
@@ -72,10 +79,7 @@ function showDock() {
   </section>`;
   app.querySelector('#upgrade')!.addEventListener('click', () => {
     if (profile) {
-      void connectedAction(async () => {
-        profile = await api<Profile>('upgrades', 'POST');
-        showDock();
-      });
+      void connectedAction(() => finishPending(prepareAction({ kind: 'upgrade' })));
     } else {
       buyLight(guest);
       saveGuest(guest);
@@ -85,15 +89,20 @@ function showDock() {
   app.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => {
     const route = button.dataset.route!;
     if (profile) {
-      void connectedAction(async () => {
-        const trip = await api<Trip>('trips', 'POST', { route });
-        profile = trip.profile;
-        showEncounter(trip);
-      });
+      if (route === 'farol' || route === 'boya') {
+        void connectedAction(() => finishPending(prepareAction({ kind: 'travel', route })));
+      }
     } else {
       showEncounter(encounter(route, Math.floor(Math.random() * 4294967296), guest.light));
     }
   }));
+}
+
+async function finishPending(pending: Parameters<typeof sendPending>[0]) {
+  const result = await sendPending(pending);
+  if (!profile || result.profile.revision >= profile.revision) profile = result.profile;
+  if (result.trip) showEncounter(result.trip);
+  else showDock();
 }
 
 function showEncounter(result: Outcome) {

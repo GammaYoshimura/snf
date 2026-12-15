@@ -18,11 +18,12 @@ export class ApiError extends Error {
     super(`HTTP ${status}`);
   }
 }
-export async function api<T>(path: string, method = 'GET', body?: object): Promise<T> {
+export async function api<T>(path: string, method = 'GET', body?: object, headers?: Record<string, string>): Promise<T> {
   const response = await fetch(`/api/v1/${path}`, {
     method,
     signal: AbortSignal.timeout(5000),
-    ...(body && { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }),
+    headers: { ...(body && { 'Content-Type': 'application/json' }), ...headers },
+    ...(body && { body: JSON.stringify(body) }),
   });
   if (!response.ok) throw new ApiError(response.status);
   return response.json();

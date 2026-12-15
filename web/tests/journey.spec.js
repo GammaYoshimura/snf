@@ -95,3 +95,44 @@ test('un fallo del modo conectado conserva el saldo y permite reintentar', async
   await expect(page.getByText('Sellos: 6')).toBeVisible();
   expect(attempts).toBe(2);
 });
+
+test('recargar tras perder la respuesta reutiliza la misma clave', async ({ page }) => {
+  const initial = { animo: 12, sellos: 0, rango: 1, light: 0, revision: 0 };
+  const profile = { ...initial, sellos: 3, revision: 1 };
+  const keys = [];
+  const real = process.env.SNF_TEST_SERVER === '1';
+  if (!real) {
+    await page.route('**/api/v1/guests', route => route.fulfill({ json: initial }));
+    await page.route('**/api/v1/me', route => route.fulfill({ json: profile }));
+  }
+  await page.route('**/api/v1/trips', async route => {
+    keys.push(route.request().headers()['idempotency-key']);
+    const result = real ? await route.fetch() : undefined;
+    if (result) expect(result.ok()).toBe(true);
+    if (keys.length === 1) return route.abort();
+    return result ? route.fulfill({ response: result }) : route.fulfill({
+      json: { events: ['Intercambio 1'], won: true, reward: 3, profile }
+    });
+  });
+  await page.goto('/');
+  const enter = page.getByRole('button', { name: 'Jugar en el servidor' });
+  await enter.click();
+  await page.getByRole('button', { name: /Rescatar un farol/ }).click();
+  await expect(page.getByRole('button', { name: 'Reintentar' })).toBeVisible();
+  await page.reload();
+  await enter.click();
+  const next = page.getByRole('button', { name: 'Ver final' });
+  if (await next.isVisible()) await next.click();
+  else {
+    await expect(page.getByRole('heading', { name: 'En la bruma' })).toBeVisible();
+    if (await next.isVisible()) await next.click();
+  }
+  await expect(page.getByText(/^Sellos: [13]$/)).toBeVisible();
+  expect(keys[0]).toBeTruthy();
+  expect(keys).toEqual([keys[0], keys[0]]);
+  if (real) {
+    const me = await page.request.get('/api/v1/me');
+    expect((await me.json()).revision).toBe(1);
+  }
+  expect(await page.evaluate(() => sessionStorage.getItem('snf-pending-action-v1'))).toBeNull();
+});
