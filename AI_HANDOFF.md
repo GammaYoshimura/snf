@@ -39,7 +39,7 @@ Cuando falten DNS, credenciales, dispositivo o autorización para un servicio ex
 
 ## 3. Decisiones de producto y de código
 
-- **Las Islas de la Bruma** es un RPG original de navegador y Android. Prioriza elegir, viajar, ver la resolución, cobrar, mejorar y repetir. Crea tus propias reglas, arte, textos, nombres, mapas, sonidos e interfaz. No reproduzcas un juego ajeno ni importes contenido sin permiso.
+- **Las Islas de la Bruma** es un RPG original de navegador y Android. El usuario quiere la experiencia de conjunto de Shakes & Fidget como referencia: humor, presentación de fantasía, misiones, personaje, equipo, combate y progresión, adaptados al mundo propio. La demo W01 es solo el esqueleto funcional, no el acabado visual ni de juego esperado. Prioriza elegir, viajar, ver la resolución, cobrar, mejorar y repetir. Crea tus propias reglas, arte, textos, nombres, mapas, sonidos e interfaz. No reproduzcas un juego ajeno ni importes contenido sin permiso.
 - **Web** en `web/` con HTML semántico, TypeScript, CSS, Vite y npm. Primero el móvil. Comprueba 320, 390, 768 y 1440 px, teclado, foco, zoom, rotación y movimiento reducido. La demo local nunca inyecta saldos en una cuenta.
 - **Go** en `server/` con `cmd/snf`, `SNF_ADDR=127.0.0.1:8080`, `SNF_DB=/var/lib/snf/game.db` y `GET /api/v1/healthz`. SQLite local, migraciones numeradas y un escritor. Los contratos JSON viven en `api/openapi.yaml`. Actualiza ejemplos y pruebas cuando cambien.
 - **Reglas compartidas** en Go. Usa tiempo UTC del servidor, cantidades enteras, identidad del solicitante, controles de permisos, transacciones y claves de idempotencia. Prueba que dos clientes, un reintento y un reinicio no crean dinero ni premios extra.

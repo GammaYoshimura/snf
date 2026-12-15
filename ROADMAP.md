@@ -1,12 +1,14 @@
 # SNF · Roadmap de Las Islas de la Bruma
 
+**Dirección de juego:** el usuario quiere la experiencia de conjunto de Shakes & Fidget como referencia: humor, presentación de fantasía, misiones, personaje, equipo, combate y progresión, adaptados al mundo propio. La demo W01 es un esqueleto funcional y aún no representa ese acabado.
+
 **La primera meta es jugar en un minuto.** Entras como invitado, escoges un encargo en el muelle, sigues un duelo automático, cobras sellos y mejoras la luz del faro. La segunda salida permite comprobar el efecto de tu decisión. Las rutas largas, las cuentas y la infraestructura llegan después.
 
 [Repositorio](https://github.com/GammaYoshimura/snf) · [Instrucciones para continuar](AI_HANDOFF.md) · [Primera partida](#w01) · [Android](#m01) · [Operación del VPS](#servidor)
 
 ## Cómo leer el plan
 
-Hay **420 tareas**. Las 5 de preparación entregan las herramientas de trabajo, 299 cubren la web y el backend compartido y 116 llevan el juego a Android. Cada casilla define una acción y un resultado observable. La lista en la rama principal es el registro de avance. Una casilla marcada necesita un commit propio con prueba y publicación en GitHub. Leer el historial por identificador, por ejemplo `git log --oneline --grep=W01.04`.
+Hay **438 tareas**. Las 5 de preparación entregan las herramientas de trabajo, 317 cubren la web y el backend compartido y 116 llevan el juego a Android. Cada casilla define una acción y un resultado observable. La lista en la rama principal es el registro de avance. Una casilla marcada necesita un commit propio con prueba y publicación en GitHub. Leer el historial por identificador, por ejemplo `git log --oneline --grep=W01.04`.
 
 El título y el equilibrio son provisionales. El mundo es un archipiélago al que los jugadores devuelven la luz. La marea altera las rutas, el faro produce recursos en ausencia y las cofradías reabren puertos. El contenido, los personajes, las ilustraciones, los diálogos, las fórmulas y la interfaz serán originales. El alcance incluye campañas, juego asíncrono, colección, economía, contenido avanzado y operaciones. Se parte de una economía sin pagos. El panel de moderación se mantiene en web.
 
@@ -69,11 +71,11 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 | [W21](#w21) | Fundar cofradías | 9 |
 | [W22](#w22) | Cooperar en el puerto | 9 |
 | [W23](#w23) | Comunicación y convivencia | 9 |
-| [W24](#w24) | Operar la comunidad | 9 |
+| [W24](#w24) | Operar la comunidad | 19 |
 | [W25](#w25) | Celebrar temporadas de marea | 8 |
 | [W26](#w26) | Abrir el segundo arco | 8 |
 | [W27](#w27) | Sostener el juego avanzado | 8 |
-| [W28](#w28) | Producir y mantener contenido propio | 9 |
+| [W28](#w28) | Producir y mantener contenido propio | 17 |
 | [W29](#w29) | Mantener rápida la web | 9 |
 | [W30](#w30) | Medir el límite del servidor | 10 |
 | [W31](#w31) | Recuperar y trasladar el servicio | 9 |
@@ -419,6 +421,16 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [ ] **W24.07** Preparar exportación personal tras reautenticación. Verificar que la descarga no incluya datos privados de terceros.
 - [ ] **W24.08** Implementar solicitud de eliminación con plazo y cancelación. Una cuenta cancelada dentro del plazo sigue utilizable.
 - [ ] **W24.09** Anonimizar al ejecutar la baja. Las tablas de liga y cofradías ya no muestran alias ni referencias de contacto.
+- [ ] **W24.10** Crear panel web de administración con roles de administrador, soporte, moderación y creador de contenido. Una prueba rechaza cada operación ajena al rol tanto en interfaz como en API.
+- [ ] **W24.11** Gestionar altas, retirada y caducidad de permisos administrativos con autenticación reforzada. Revocar un rol invalida inmediatamente sus acciones.
+- [ ] **W24.12** Buscar cuentas por identificador y consultar el contexto mínimo de soporte. Los resultados ocultan credenciales, sesiones y datos privados de terceros.
+- [ ] **W24.13** Añadir cola de denuncias con filtros, prioridad, asignación y registro de pruebas. Un caso cerrado conserva su historial sin exponer al denunciante.
+- [ ] **W24.14** Ocultar o restaurar contenido denunciado con motivo y revisión. Una restauración queda auditada y no borra el historial del caso.
+- [ ] **W24.15** Definir catálogo de advertencias y sanciones temporales o permanentes. Antes de aplicar una sanción el panel muestra alcance, duración y vías de apelación.
+- [ ] **W24.16** Revisar apelaciones por una persona distinta de quien resolvió el caso cuando sea posible. La rectificación revierte la sanción y conserva ambas decisiones.
+- [ ] **W24.17** Registrar en auditoría accesos privilegiados y cambios de configuración, sin secretos. Una cuenta de soporte no puede alterar ni borrar entradas.
+- [ ] **W24.18** Publicar normas de convivencia y un procedimiento de escalado para acoso, suplantación y abuso. Cada categoría dispone de una acción y un responsable de revisión.
+- [ ] **W24.19** Dotar a soporte de herramientas de compensación y corrección con límites, motivo y doble aprobación para operaciones sensibles. Reintentar una compensación no duplica el abono.
 
 <a id="w25"></a>
 ### W25 · Celebrar temporadas de marea
@@ -468,6 +480,14 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [ ] **W28.07** Extraer cadenas españolas a claves compartidas. Una comprobación descubre claves ausentes e interpolaciones rotas.
 - [ ] **W28.08** Probar pseudolocalización con textos un 40 % más largos. Mercado, diálogos y perfil mantienen todas las acciones.
 - [ ] **W28.09** Empaquetar contenido por versión. Revertir el catálogo conserva las partidas que referencian la versión previa.
+- [ ] **W28.10** Definir flujo de propuesta, borrador, revisión y aprobación para misiones, diálogos, enemigos y objetos. Un borrador no aparece a jugadores.
+- [ ] **W28.11** Crear herramientas de edición y vista previa del contenido con permisos de creador. Un cambio inválido muestra el campo y no modifica la versión activa.
+- [ ] **W28.12** Validar requisitos, referencias, accesibilidad y límites de recompensas antes de publicar. Un paquete con errores no puede aprobarse.
+- [ ] **W28.13** Simular progresión y economía de contenido nuevo con perfiles de distintos rangos. Registrar resultados y detectar recompensas fuera de los límites definidos.
+- [ ] **W28.14** Programar publicación y retirada UTC con previsualización y aprobación. Un jugador no accede antes de la fecha configurada.
+- [ ] **W28.15** Desplegar contenido mediante versiones y activación controlada. Desactivar un paquete conserva los viajes iniciados con su versión original.
+- [ ] **W28.16** Mantener historial de autor, revisor, cambios y versión publicada. Revertir genera una entrada nueva y no borra el historial.
+- [ ] **W28.17** Planificar temporadas, regiones y eventos con calendario editorial y criterios de aceptación. Un paquete de ejemplo incluye pruebas, notas y plan de retirada.
 
 <a id="w29"></a>
 ### W29 · Mantener rápida la web
