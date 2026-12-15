@@ -66,6 +66,12 @@ curl -I http://snf.albertosolar.me/
 
 Repetir las dos últimas pruebas desde fuera del VPS. Comprobar el nombre y la cadena TLS, la redirección a HTTPS, el acceso a la web y el viaje completo. Tras un reinicio programado, comprobar que la swap sigue activa una sola vez, que el servicio está en loopback y que el perfil sigue disponible. El tamaño utilizable de la swap puede descontar una página de cabecera. Verificar el archivo con `sudo stat -c '%s %a' /swapfile`, que debe dar `4294967296 600`.
 
+## Copias de la partida
+
+Mantener juntos `data.sh` y `data.py`. Ejecutar `bash ops/data.sh self-test` sin sudo para ensayar sobre una base temporal con Python 3.11 o posterior. El ensayo comprueba una escritura en WAL, una modificación posterior a la instantánea, una huella errónea, datos corruptos y un intento de sobrescritura.
+
+`sudo bash ops/data.sh backup` crea una instantánea en `/var/backups/snf/` e imprime su SHA-256 seguido de la ruta. Puede leerse una base activa. Para migrar sin perder movimientos, detener las escrituras antes de la copia final. La imagen queda sin cifrar, con acceso restringido a root. Protegerla en tránsito y en almacenamiento externo. Guardar y verificar la huella por separado. El script valida integridad y claves externas, pero la compatibilidad con el esquema del juego y el recuento funcional se prueban con la entrega correspondiente.
+
 ## Traslado a otro servidor
 
 1. Bajar el TTL con antelación si se controla el DNS. Preparar el nuevo VPS con `prepare`, la misma arquitectura de entrega o una compilación del mismo commit para el nuevo destino. Reservar espacio para base, copia y validación. No arrancar Go en destino hasta restaurar.
