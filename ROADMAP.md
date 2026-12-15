@@ -102,7 +102,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W01.02** Poner «Salir al muelle» en la portada. A 320 × 568 se ve y se pulsa sin desplazamiento lateral.
 - [x] **W01.03** Crear una partida invitada local con 12 de ánimo, 0 sellos y rango 1. La ficha muestra los tres valores.
 - [x] **W01.04** Ofrecer dos encargos instantáneos, rescatar un farol o perseguir una boya. Se ve el riesgo y se elige con dedo o teclado.
-- [ ] **W01.05** Resolver un encuentro automático local de hasta cinco intercambios. Una semilla de prueba gana y otra pierde sin bloquear el turno.
+- [x] **W01.05** Resolver un encuentro automático local de hasta cinco intercambios. Una semilla de prueba gana y otra pierde sin bloquear el turno.
 - [ ] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.
 - [ ] **W01.07** Abonar 3 sellos por victoria o 1 por derrota una sola vez. Un doble toque deja un único movimiento.
 - [ ] **W01.08** Vender una mejora de luz por 1 sello. Comprarla aumenta el efecto del siguiente turno y jamás deja saldo negativo.

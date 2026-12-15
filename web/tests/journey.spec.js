@@ -16,5 +16,5 @@ test('dos encargos muestran riesgo y se eligen con teclado', async ({ page }) =>
   await expect(page.getByRole('button', { name: /Rescatar un farol.*Riesgo bajo/ })).toBeVisible();
   const boya = page.getByRole('button', { name: /Perseguir una boya.*Riesgo alto/ });
   await boya.focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('#choice')).toHaveText('Has elegido perseguir una boya.');
+  await expect(page.locator('#choice')).toContainText('Intercambio 1');
 });

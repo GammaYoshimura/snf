@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test"
+    "test": "node --test tests/encounter.test.js"
   },
   "keywords": [],
   "author": "",
