@@ -31,7 +31,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **D002** Publicar un AI_HANDOFF.md reutilizable. Incluye arranque, elección de tarea, pruebas, commit, push y recuperación de interrupciones.
 - [x] **D003** Entregar ops/install.sh y guía de despliegue. Validar sintaxis Bash y precondiciones sin operar el VPS.
 - [x] **D004** Entregar ops/data.sh para copia y restauración en destino vacío. Probar integridad y rechazo de sobrescritura sobre datos de ensayo.
-- [ ] **D005** Automatizar lectura y validación de las casillas. Verificar el recuento y la elección de primera tarea con pruebas locales.
+- [x] **D005** Automatizar lectura y validación de las casillas. Verificar el recuento y la elección de primera tarea con pruebas locales.
 
 ## Arquitectura que comparten los clientes
 

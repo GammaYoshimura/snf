@@ -65,7 +65,7 @@ Si falla una prueba relacionada, corrige y repite. Si una comprobación necesari
 ## 5. Cierra una sola casilla y publícala
 
 1. Revisa el diff, los tests y posibles secretos. Cambia únicamente la casilla terminada de `[ ]` a `[x]` en ROADMAP.md. No marques el bloque entero por anticipado.
-2. Añade expresamente el código, pruebas y documentación de esa tarea. Sustituye el ID y las rutas de ejemplo en los comandos. Usa el cuerpo del commit para explicar la prueba ejecutada y el resultado observable, sin datos privados.
+2. Ejecuta `python3 tools/roadmap.py --check W01.01` con el ID real antes del commit. Comprueba que solo se cierra esa casilla respecto a HEAD. Añade expresamente el código, pruebas y documentación de esa tarea. Sustituye el ID y las rutas de ejemplo en los comandos. Usa el cuerpo del commit para explicar la prueba ejecutada y el resultado observable, sin datos privados.
 3. Comprueba el push con el SHA remoto. Si main está protegida, publica una rama por tarea y abre un PR por ID. Considera el cierre en main pendiente hasta que esté integrado. No fuerces el historial.
 
 ```sh
