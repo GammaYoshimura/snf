@@ -121,7 +121,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W02.04** Portar el combate a una función pura de Go. Los dos casos de W01 dan el mismo resultado con sus semillas de prueba.
 - [x] **W02.05** Encapsular reloj y aleatoriedad en el servidor. Cambiar la hora del navegador no modifica el turno de prueba.
 - [x] **W02.06** Emitir una sesión invitada opaca por POST /api/v1/guests. Dos navegadores reciben identidades distintas.
-- [ ] **W02.07** Mantener partidas en memoria bajo exclusión por jugador. Dos peticiones simultáneas no comparten fichas ajenas.
+- [x] **W02.07** Mantener partidas en memoria bajo exclusión por jugador. Dos peticiones simultáneas no comparten fichas ajenas.
 - [ ] **W02.08** Exponer GET /api/v1/me con saldo, luz y revisión. Una petición sin sesión recibe 401.
 - [ ] **W02.09** Resolver POST /api/v1/trips con el identificador de encargo. Enviar una recompensa inventada falla sin alterar el estado.
 - [ ] **W02.10** Implementar POST /api/v1/upgrades. Dos compras con el último sello dejan una compra válida y un rechazo.

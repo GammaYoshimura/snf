@@ -28,3 +28,23 @@ func request(handler http.Handler, method, path string, cookie *http.Cookie) *ht
 	handler.ServeHTTP(w, r)
 	return w
 }
+
+func TestSeparatePlayers(t *testing.T) {
+	s := &sessions{tokens: make(map[string]*player)}
+	out := make(chan *player, 2)
+	for i := 0; i < 2; i++ {
+		go func() {
+			w := request(http.HandlerFunc(s.open), "POST", "/api/v1/guests", nil)
+			r := httptest.NewRequest("GET", "/api/v1/me", nil)
+			r.AddCookie(w.Result().Cookies()[0])
+			out <- s.playerFor(r)
+		}()
+	}
+	first, second := <-out, <-out
+	first.mu.Lock()
+	first.profile.Sellos = 42
+	first.mu.Unlock()
+	if first == second || second.snapshot().Sellos != 0 {
+		t.Fatal("players share a profile")
+	}
+}
