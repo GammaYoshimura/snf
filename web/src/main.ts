@@ -12,6 +12,7 @@ const guest = loadGuest();
 let profile: Profile | undefined;
 let busy = false;
 let lastOutcome: boolean | undefined;
+let activeRoute: string | undefined;
 
 async function connectedAction(action: () => Promise<void>) {
   if (busy) return;
@@ -47,7 +48,7 @@ function showCover() {
   if (status) void serverAvailable().then(available => {
     status.textContent = available ? 'Servidor disponible' : 'Servidor no disponible · demo local disponible';
   });
-  app.querySelector('#enter')!.addEventListener('click', showDock);
+  app.querySelector('#enter')!.addEventListener('click', () => showDock());
   app.querySelector('#connect')?.addEventListener('click', () => void connectedAction(async () => {
     const pending = pendingAction();
     if (pending) {
@@ -60,11 +61,12 @@ function showCover() {
   }));
 }
 
-function showDock() {
+function showDock(restoreRoute = false) {
+  app.onkeydown = null;
   const state = profile ?? guest;
   app.innerHTML = `<section class="dock">
     <p class="eyebrow">${profile ? 'Partida conectada' : 'Demo local · partida independiente'}</p>
-    <h1>El muelle</h1><p>El faro espera tu regreso.</p>
+    <h1 tabindex="-1">El muelle</h1><p>El faro espera tu regreso.</p>
     <div class="dock-grid">
     <section aria-label="Ficha de invitado"><h2>Tu travesía</h2>
       <p>Ánimo: ${state.animo} · Sellos: ${state.sellos} · Rango: ${state.rango}</p>
@@ -93,8 +95,12 @@ function showDock() {
       showDock();
     }
   });
-  app.querySelectorAll<HTMLButtonElement>('[data-route]').forEach(button => button.addEventListener('click', () => {
+  const routes = Array.from(app.querySelectorAll<HTMLButtonElement>('[data-route]'));
+  const target = restoreRoute ? routes.find(button => button.dataset.route === activeRoute) : null;
+  (target ?? app.querySelector<HTMLElement>('h1'))?.focus();
+  routes.forEach(button => button.addEventListener('click', () => {
     const route = button.dataset.route!;
+    activeRoute = route;
     if (profile) {
       if (route === 'farol' || route === 'boya') {
         void connectedAction(() => finishPending(prepareAction({ kind: 'travel', route })));
@@ -131,7 +137,14 @@ function showEncounter(result: Outcome) {
     }
     app.querySelector('#next')?.addEventListener('click', () => { visible++; render(); });
     app.querySelector('#end')?.addEventListener('click', () => { visible = result.events.length; render(); });
-    app.querySelector('#dock')?.addEventListener('click', showDock);
+    app.querySelector('#dock')?.addEventListener('click', () => showDock(true));
+    app.querySelector<HTMLElement>(finished ? '#dock' : '#next')?.focus();
+    app.onkeydown = event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      if (finished) showDock(true);
+      else { visible = result.events.length; render(); }
+    };
   }
   render();
 }

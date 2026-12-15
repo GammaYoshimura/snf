@@ -148,7 +148,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 - [x] **W04.02** Distribuir ficha, rutas y bitácora en una columna a 320 px y en dos a 1024 px. El orden de lectura sigue el viaje.
 - [x] **W04.03** Fijar áreas táctiles de al menos 44 × 44 CSS px para las acciones principales. Verificarlas con el inspector a 360 px.
 - [x] **W04.04** Gestionar barras del navegador y safe-area. En horizontal a 667 × 375 el botón de continuar queda alcanzable.
-- [ ] **W04.05** Restaurar foco tras el resumen. Completar dos partidas seguidas usando solo Tab, Enter y Escape.
+- [x] **W04.05** Restaurar foco tras el resumen. Completar dos partidas seguidas usando solo Tab, Enter y Escape.
 - [ ] **W04.06** Anunciar el resultado con una región viva. Un lector recibe un único mensaje por cobro.
 - [ ] **W04.07** Añadir modo de movimiento reducido. Con prefers-reduced-motion el resultado se muestra sin esperas.
 - [ ] **W04.08** Distinguir carga, vacío, desconexión y conflicto. Forzar los cuatro estados no borra el último perfil válido.
