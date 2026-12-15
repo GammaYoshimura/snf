@@ -23,3 +23,6 @@ __pycache__/
 /backups/
 server/snf
 server/snf.exe
+
+web/test-results/
+web/playwright-report/

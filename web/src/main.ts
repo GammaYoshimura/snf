@@ -8,6 +8,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <button id="enter" type="button">Salir al muelle</button>
   </section>`;
 
-document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', () => {
-  document.querySelector<HTMLElement>('#app')!.innerHTML = '<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p></section>';
-});
+const guest = { animo: 12, sellos: 0, rango: 1 };
+function showDock() {
+  document.querySelector<HTMLElement>('#app')!.innerHTML = `<section class="cover"><p class="eyebrow">Tu aventura comienza aquí</p><h1>El muelle</h1><p>El faro espera tu regreso.</p><section aria-label="Ficha de invitado"><h2>Tu travesía</h2><p>Ánimo: ${guest.animo} · Sellos: ${guest.sellos} · Rango: ${guest.rango}</p></section></section>`;
+}
+document.querySelector<HTMLButtonElement>('#enter')!.addEventListener('click', showDock);

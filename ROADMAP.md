@@ -100,7 +100,7 @@ El título y el equilibrio son provisionales. El mundo es un archipiélago al qu
 
 - [x] **W01.01** Montar web/ con Vite, TypeScript, HTML semántico y CSS. Un clon limpio abre la portada con npm ci y npm run dev.
 - [x] **W01.02** Poner «Salir al muelle» en la portada. A 320 × 568 se ve y se pulsa sin desplazamiento lateral.
-- [ ] **W01.03** Crear una partida invitada local con 12 de ánimo, 0 sellos y rango 1. La ficha muestra los tres valores.
+- [x] **W01.03** Crear una partida invitada local con 12 de ánimo, 0 sellos y rango 1. La ficha muestra los tres valores.
 - [ ] **W01.04** Ofrecer dos encargos instantáneos, rescatar un farol o perseguir una boya. Se ve el riesgo y se elige con dedo o teclado.
 - [ ] **W01.05** Resolver un encuentro automático local de hasta cinco intercambios. Una semilla de prueba gana y otra pierde sin bloquear el turno.
 - [ ] **W01.06** Mostrar el desenlace paso a paso con «Ver final». Saltar la narración da el mismo saldo que leerla.

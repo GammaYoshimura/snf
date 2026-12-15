@@ -7,4 +7,5 @@ test('la entrada cabe y funciona a 320 px', async ({ page }) => {
   await expect(button).toBeInViewport();
   await button.click();
   await expect(page.getByRole('heading', { name: 'El muelle' })).toBeVisible();
+  await expect(page.getByLabel('Ficha de invitado')).toContainText('Ánimo: 12 · Sellos: 0 · Rango: 1');
 });
