@@ -50,7 +50,7 @@ function showCover() {
     <p>Tu progreso se guarda en este navegador y sus sellos no se pueden transferir a una cuenta.</p>
     ${import.meta.env.DEV ? '<p id="connection" role="status">Comprobando conexión…</p>' : ''}
     <button id="enter" type="button">Salir al muelle</button>
-    ${import.meta.env.DEV ? '<button id="connect" type="button">Jugar en el servidor</button>' : ''}
+    <button id="connect" type="button">Jugar en el servidor</button>
     <div id="action-feedback"></div></section>`;
   const status = app.querySelector('#connection');
   if (status) void serverAvailable().then(available => {

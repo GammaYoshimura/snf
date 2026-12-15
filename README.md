@@ -24,3 +24,11 @@ npm run dev
 ```
 
 Abre la dirección local indicada por Vite. El progreso es una demo independiente guardada en el navegador; sus sellos no se transfieren a cuentas. Para verificar: `npm run build`, `npm test` y `npx playwright test` (instala Chromium con `npx playwright install chromium` si aún no está disponible).
+
+## Jugar la alfa conectada en local
+
+Desde `server/`, ejecuta `go run ./cmd/snf` con Go 1.26 o posterior. El servidor escucha en `127.0.0.1:8080` y guarda la partida en `server/game.db`. Puedes cambiar la ruta mediante `SNF_DB`.
+
+Arranca Vite desde `web/`, abre la dirección que indica y elige **Jugar en el servidor**. La sesión invitada conserva la ficha, los sellos y la luz al recargar o reiniciar Go. La demo y la partida conectada tienen saldos independientes.
+
+Para verificar la alfa conectada, deja Go en ejecución y corre `npx playwright test` desde `web/` con `SNF_TEST_SERVER=1`. Usa una base de pruebas para esta comprobación, pues el recorrido crea invitados y realiza compras.
