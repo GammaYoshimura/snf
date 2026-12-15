@@ -72,3 +72,13 @@ body:has(.dock) #app { width: min(100%, 64rem); }
 }
 
 button { min-inline-size: 44px; min-block-size: 44px; touch-action: manipulation; }
+
+body {
+  min-height: 100dvh;
+  padding-block: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
+  padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
+}
+@media (orientation: landscape) and (max-height: 28rem) {
+  body { align-items: start; }
+  h1 { margin-block: .3em; font-size: clamp(2rem, 7vw, 3.5rem); }
+}
