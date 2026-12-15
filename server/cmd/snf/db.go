@@ -22,11 +22,14 @@ func openDB(path string) (*sql.DB, error) {
 	if name[0] != '/' {
 		name = "/" + name
 	}
-	uri := url.URL{Scheme: "file", Path: name}
+	parameters := url.Values{"_pragma": {"busy_timeout(500)", "foreign_keys(1)", "journal_mode(WAL)"}}
+	uri := url.URL{Scheme: "file", Path: name, RawQuery: parameters.Encode()}
 	db, err := sql.Open("sqlite", uri.String())
 	if err != nil {
 		return nil, err
 	}
+	db.SetMaxOpenConns(1)
+	db.SetMaxIdleConns(1)
 	if err := migrate(db); err != nil {
 		db.Close()
 		return nil, err

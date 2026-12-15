@@ -3,6 +3,7 @@ package main
 import (
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestMigrationPreservesProfiles(t *testing.T) {
@@ -25,5 +26,38 @@ func TestMigrationPreservesProfiles(t *testing.T) {
 	var balance int
 	if err := db.QueryRow("SELECT sellos FROM profiles").Scan(&balance); err != nil || balance != 3 {
 		t.Fatalf("balance %d: %v", balance, err)
+	}
+}
+
+func TestSQLiteSettingsAndBoundedWriter(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "lock.db")
+	first, err := openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer first.Close()
+	second, err := openDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer second.Close()
+	var mode string
+	if err := first.QueryRow("PRAGMA journal_mode").Scan(&mode); err != nil || mode != "wal" {
+		t.Fatalf("mode %q: %v", mode, err)
+	}
+	if _, err := first.Exec("INSERT INTO sessions VALUES(zeroblob(32), 999)"); err == nil {
+		t.Fatal("missing foreign key rejection")
+	}
+	tx, err := first.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec("INSERT INTO profiles DEFAULT VALUES"); err != nil {
+		t.Fatal(err)
+	}
+	start := time.Now()
+	if _, err := second.Exec("INSERT INTO profiles DEFAULT VALUES"); err == nil || time.Since(start) > 3*time.Second {
+		t.Fatalf("unexpected contention: %v, %v", err, time.Since(start))
 	}
 }
