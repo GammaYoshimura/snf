@@ -233,11 +233,25 @@ func TestFreshAndPopulatedMigrationAgree(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := old.Exec(string(script) + "PRAGMA user_version=1; INSERT INTO profiles(sellos) VALUES(3), (2);"); err != nil {
+	ledgerSchema, err := migrations.ReadFile("migrations/002_game_actions.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seed := `PRAGMA user_version=2;
+        INSERT INTO profiles(sellos, revision) VALUES(3, 1), (1, 1);
+        INSERT INTO game_actions VALUES
+            (1, 1, 'farol', '2026-12-15T12:00:00Z', '{}'),
+            (2, 1, 'boya', '2026-12-15T12:00:00Z', '{}');
+        INSERT INTO seal_movements VALUES (1, 1, 3), (2, 1, 1);`
+	if _, err := old.Exec(string(script) + string(ledgerSchema) + seed); err != nil {
 		t.Fatal(err)
 	}
 	token := sha256.Sum256([]byte("previous-session"))
 	if _, err := old.Exec("INSERT INTO sessions VALUES(?, 1)", token[:]); err != nil {
+		t.Fatal(err)
+	}
+	var oldMovements int
+	if err := old.QueryRow("SELECT SUM(delta) FROM seal_movements").Scan(&oldMovements); err != nil {
 		t.Fatal(err)
 	}
 	if err := old.Close(); err != nil {
@@ -245,25 +259,28 @@ func TestFreshAndPopulatedMigrationAgree(t *testing.T) {
 	}
 
 	for _, sample := range []struct {
-		path                        string
-		profiles, balance, sessions int
+		path                                   string
+		profiles, balance, sessions, movements int
 	}{
-		{filepath.Join(t.TempDir(), "fresh.db"), 0, 0, 0},
-		{populatedPath, 2, 5, 1},
+		{filepath.Join(t.TempDir(), "fresh.db"), 0, 0, 0, 0},
+		{populatedPath, 2, 4, 1, oldMovements},
 	} {
 		db, err := openDB(sample.path)
 		if err != nil {
 			t.Fatal(err)
 		}
-		var version, count, sum, sessions int
+		var version, count, sum, sessions, movements int
 		if err := db.QueryRow("PRAGMA user_version").Scan(&version); err != nil {
 			t.Fatal(err)
 		}
 		if err := db.QueryRow("SELECT COUNT(*), COALESCE(SUM(sellos),0), (SELECT COUNT(*) FROM sessions) FROM profiles").Scan(&count, &sum, &sessions); err != nil {
 			t.Fatal(err)
 		}
-		if version != 3 || count != sample.profiles || sum != sample.balance || sessions != sample.sessions {
-			t.Errorf("%s: expected schema 3 and preserved data, got %d/%d/%d/%d", sample.path, version, count, sum, sessions)
+		if err := db.QueryRow("SELECT COALESCE(SUM(delta),0) FROM seal_movements").Scan(&movements); err != nil {
+			t.Fatal(err)
+		}
+		if version != 3 || count != sample.profiles || sum != sample.balance || sessions != sample.sessions || movements != sample.movements {
+			t.Errorf("%s: expected schema 3 and preserved data, got %d/%d/%d/%d/%d", sample.path, version, count, sum, sessions, movements)
 		}
 		if _, err := db.Exec("INSERT INTO profiles DEFAULT VALUES"); err != nil {
 			t.Fatal(err)
