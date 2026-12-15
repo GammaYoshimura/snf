@@ -17,3 +17,39 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 
 .demo { font-size: .85rem; color: #f7e6b5; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.routes {
+  padding: .75rem;
+  border: 1px solid #6e9790;
+  border-radius: 1rem;
+  background: repeating-radial-gradient(ellipse at 30% 110%, transparent 0 17px, #b8d5be24 18px 19px, transparent 20px 34px), #183b44;
+}
+.routes button {
+  position: relative;
+  padding-inline-start: 4.65rem;
+  color: #172f36;
+  background: linear-gradient(125deg, #f8e2a2, #dfbc75);
+}
+.routes button:hover { background: #ffe8ad; }
+.routes small { display: block; margin-top: .35rem; font-size: .79rem; line-height: 1.35; font-weight: 500; }
+.route-mark {
+  display: block;
+  position: absolute;
+  inset: .8rem auto auto .75rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: .65rem;
+  background: radial-gradient(circle at 30% 28%, #568277, #16363c 72%);
+}
+.route-mark::before {
+  content: '';
+  position: absolute;
+  inset: .45rem;
+  background: #fff0bc;
+}
+.route-mark.farol::before {
+  clip-path: polygon(50% 6%, 81% 30%, 72% 35%, 65% 82%, 92% 82%, 92% 95%, 8% 95%, 8% 82%, 35% 82%, 28% 35%, 19% 30%);
+}
+.route-mark.boya::before {
+  clip-path: polygon(50% 0, 62% 18%, 62% 37%, 86% 55%, 94% 91%, 65% 100%, 35% 100%, 6% 91%, 14% 55%, 38% 37%, 38% 18%);
+}
